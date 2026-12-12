@@ -1,5 +1,6 @@
 import path from "node:path";
-import { app, BrowserWindow, clipboard, dialog, ipcMain } from "electron";
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, shell } from "electron";
+import { buildAppMenuTemplate } from "./main/appMenu";
 import { buildExportPayload, exportFileName, writeExport } from "./main/exportRoom";
 import { RoomController } from "./main/roomController";
 import { createRoomStore } from "./main/roomStore";
@@ -113,6 +114,14 @@ const openControlWindow = (): void => {
 };
 
 app.whenReady().then(() => {
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate(
+      buildAppMenuTemplate({
+        appName: app.name,
+        openUrl: (url) => void shell.openExternal(url).catch(console.error),
+      }),
+    ),
+  );
   openControlWindow();
   openOverlayWindow();
   void controller.start();
