@@ -77,7 +77,7 @@ Durable Object のインスタンスはルームごとに 1 つ (`env.ROOM.getBy
 - 表示するディスプレイの選択 (プライマリディスプレイ固定)
 - 投稿ページでのコメント一覧表示 (一覧はアプリだけで見る)
 - NG ワード、通報、BAN
-- Windows / Linux 対応、アプリの自動更新
+- Windows / Linux 対応、アプリの自動更新 (メニューの「Check for Updates…」は、最新リリースのページを開くだけ。入れ替えは利用者が行う)
 
 ## 2.5 無料で運用する
 
@@ -243,6 +243,7 @@ apps/desktop/             twin と同じ形
   src/shared/types.ts     main と renderer の間で共有する型 (ルームの状態、イベント、API)
   src/shared/canCreateRoom.ts  今の状態から新しいルームを作ってよいかの判定 (純粋関数。main の状態機械と操作窓のボタンが同じものを使う。→ 8.3)
   src/main/windows.ts     オーバーレイ窓と操作窓の生成 (オーバーレイ窓だけ `autoplayPolicy` を明示。→ 8.9)
+  src/main/appMenu.ts     アプリのメニュー。既定のメニューから Help を除き、About の下に「Check for Updates…」を足す。押すと、最新リリースのページをブラウザで開くだけ (アプリは新しい版の有無を確かめず、通信先も増やさない)
   src/shared/overlaySound.ts  オーバーレイ窓で効果音を鳴らしてよいかの判定 (純粋関数、テスト対象。→ 8.9)
   src/main/roomController.ts  ルームの状態・記録・接続を持つ main の唯一の持ち主 (→ 8.3、8.4)
   src/main/quizController.ts  クイズの進行 (idle → open → revealed → ranking → idle) と、締め切りなどのタイマー (→ 4.8)
